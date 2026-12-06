@@ -1,15 +1,105 @@
-# Implement dependency parsing of a given text
+Build a Web App That Uses Blockchain to Track and Trace Member Rewards
 
-import spacy
-nlp = spacy.load("en_core_web_sm")
 
-text = "Reliance Retail acquires majority stake in designer brand Abraham & Thakore."
-doc = nlp(text)
-for token in doc:
-  print(token.text,'=>',token.dep_)
-from spacy import displacy
-displacy.render(doc, jupyter=True)
+ // SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
 
-from spacy import displacy
+contract MemberTraceRewards {
 
-displacy.render(doc, jupyter=True)
+    struct Transaction {
+        uint points;
+        string action;
+        uint timestamp;
+    }
+
+    struct Member {
+        uint totalPoints;
+        Transaction[] history;
+    }
+
+    mapping(address => Member) public members;
+
+    event PointsUpdated(
+        address indexed member,
+        uint points,
+        string action
+    );
+
+    function earnPoints(uint _points) public {
+
+        members[msg.sender].totalPoints += _points;
+
+        members[msg.sender].history.push(
+            Transaction(
+                _points,
+                "Earned",
+                block.timestamp
+            )
+        );
+
+        emit PointsUpdated(
+            msg.sender,
+            _points,
+            "Earned"
+        );
+    }
+
+    function redeemPoints(uint _points) public {
+
+        require(
+            members[msg.sender].totalPoints >= _points,
+            "Not enough points"
+        );
+
+        members[msg.sender].totalPoints -= _points;
+
+        members[msg.sender].history.push(
+            Transaction(
+                _points,
+                "Redeemed",
+                block.timestamp
+            )
+        );
+
+        emit PointsUpdated(
+            msg.sender,
+            _points,
+            "Redeemed"
+        );
+    }
+
+    function getHistory(address _member)
+        public
+        view
+        returns (Transaction[] memory)
+    {
+        return members[_member].history;
+    }
+}
+
+
+Execution steps:
+Create a Solidity file named MemberRewards.sol.
+Paste the above code.
+Open Solidity Compiler.
+Select compiler version 0.8.34 or another compatible 0.8.x version.
+Compile the contract.
+Open Deploy & Run Transactions.
+Select Remix VM.
+Click Deploy.
+
+Perform practical operations:
+1. Check Initial History
+getHistory(ACCOUNT_ADDRESS)
+
+2. Earn Points
+earnPoints(5000)
+
+3. Redeem Points
+redeemPoints(4000)
+
+4. Check Transaction History
+getHistory(ACCOUNT_ADDRESS)
+
+5. Check Total Points
+members(ACCOUNT_ADDRESS)
