@@ -1,35 +1,99 @@
-# Implement PoS tagging using HMM & Neural Model
+Deploy an Asset Transfer Application Using Blockchain
 
-import nltk
-from nltk.tag import hmm
 
-nltk.download('treebank')
-nltk.download('universal_tagset')
+ // SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
 
-data = list(nltk.corpus.treebank.tagged_sents(tagset='universal'))
+contract AssetTransfer {
 
-train = data[:3000]
-test = data[3000:]
+    struct Asset {
+        uint id;
+        string name;
+        address owner;
+    }
 
-trainer = hmm.HiddenMarkovModelTrainer()
-model = trainer.train(train)
+    mapping(uint => Asset) public assets;
+    uint public assetCount;
 
-print("HMM Accuracy:", model.evaluate(test))
+    event AssetCreated(
+        uint id,
+        string name,
+        address owner
+    );
 
-print(model.tag(["The","cat","runs"]))
+    event AssetTransferred(
+        uint id,
+        address from,
+        address to
+    );
 
-model.build(input_shape=(None,100))
-model.summary()
+    function createAsset(string memory _name) public {
 
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Embedding, LSTM, Dense
+        assetCount++;
 
-model = Sequential([
-    Embedding(input_dim=5000, output_dim=64, input_length=100),
-    LSTM(64, return_sequences=True),
-    Dense(12, activation='softmax')
-])
+        assets[assetCount] = Asset(
+            assetCount,
+            _name,
+            msg.sender
+        );
 
-model.build((None,100))
+        emit AssetCreated(
+            assetCount,
+            _name,
+            msg.sender
+        );
+    }
 
-model.summary()
+    function transferAsset(uint _id, address _to) public {
+
+        Asset storage asset = assets[_id];
+
+        require(
+            _id > 0 && _id <= assetCount,
+            "Asset does not exist"
+        );
+
+        require(
+            asset.owner == msg.sender,
+            "Only owner can transfer"
+        );
+
+        require(
+            _to != address(0),
+            "Invalid recipient"
+        );
+
+        address previousOwner = asset.owner;
+
+        asset.owner = _to;
+
+        emit AssetTransferred(
+            _id,
+            previousOwner,
+            _to
+        );
+    }
+}
+
+Execution steps:
+Create a Solidity file named AssetTransfer.sol.
+Paste the above code.
+Open Solidity Compiler.
+Select compiler version 0.8.34 or another compatible 0.8.x version.
+Click Compile AssetTransfer.sol.
+Open Deploy & Run Transactions.
+Select Environment: Remix VM.
+Click Deploy.
+
+Perform practical operations:
+Create Asset:
+createAsset("Gold")
+
+Create another Asset:
+createAsset("Silver")
+
+Transfer Asset:
+transferAsset(1, "RECIPIENT_ACCOUNT_ADDRESS")
+
+View Asset:
+assets(1)
