@@ -1,16 +1,118 @@
-# Implement Named Entity Recognition (NER)
+Develop an IoT Asset Tracking Application Using Blockchain
 
-import nltk
-nltk.download('averaged_perceptron_tagger')
-nltk.download('maxent_ne_chunker')
-nltk.download('words')
-nltk.download('punkt')
+ // SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
 
-from nltk import ne_chunk
+contract IoTAssetTransfer {
 
-m = "The US President stays in white house"
-nt=nltk.word_tokenize(m)
-ntg=nltk.pos_tag(nt)
-nr=ne_chunk(ntg)
+    struct Asset {
+        uint id;
+        string deviceName;
+        address currentOwner;
+        bool registered;
+    }
 
-print(nr)
+    mapping(uint => Asset) public assets;
+    uint public assetCount;
+
+    event AssetRegistered(
+        uint id,
+        string deviceName,
+        address owner
+    );
+
+    event AssetTransferred(
+        uint id,
+        address from,
+        address to
+    );
+
+    // Register a new IoT device
+    function registerAsset(string memory _deviceName) public {
+
+        assetCount++;
+
+        assets[assetCount] = Asset(
+            assetCount,
+            _deviceName,
+            msg.sender,
+            true
+        );
+
+        emit AssetRegistered(
+            assetCount,
+            _deviceName,
+            msg.sender
+        );
+    }
+
+    // Transfer ownership of IoT device
+    function transferAsset(uint _id, address _to) public {
+
+        require(
+            assets[_id].registered,
+            "Asset not registered"
+        );
+
+        require(
+            assets[_id].currentOwner == msg.sender,
+            "Only owner can transfer"
+        );
+
+        require(
+            _to != address(0),
+            "Invalid recipient"
+        );
+
+        address previousOwner = assets[_id].currentOwner;
+
+        assets[_id].currentOwner = _to;
+
+        emit AssetTransferred(
+            _id,
+            previousOwner,
+            _to
+        );
+    }
+
+    // Get asset details
+    function getAsset(uint _id)
+        public
+        view
+        returns (string memory, address)
+    {
+        require(
+            assets[_id].registered,
+            "Asset not registered"
+        );
+
+        return (
+            assets[_id].deviceName,
+            assets[_id].currentOwner
+        );
+    }
+}
+
+
+Execution steps:
+Create a Solidity file named IoTAssetTransfer.sol.
+Paste the above code.
+Open Solidity Compiler.
+Select compiler version 0.8.34 or another compatible 0.8.x version.
+Compile the contract.
+Open Deploy & Run Transactions.
+Select Remix VM.
+Click Deploy.
+
+Perform practical operations:
+1. Register IoT Asset
+registerAsset("Phone")
+
+2. Check Asset Details
+getAsset(1)
+
+3. Transfer Asset
+transferAsset(1, "RECIPIENT_ACCOUNT_ADDRESS")
+
+4. Verify New Owner
+getAsset(1)
