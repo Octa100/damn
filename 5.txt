@@ -1,26 +1,80 @@
-# Implement syntactic parsing of a given text
+Use Blockchain to Track Fitness Club Rewards
 
-import nltk
 
-nltk.download('punkt')
-nltk.download('averaged_perceptron_tagger_eng')
+ // SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
 
-text = "The big cat ate the little mouse who was after fresh cheese"
+contract FitnessRewards {
 
-tokens = nltk.word_tokenize(text)
-tagged = nltk.pos_tag(tokens)
+    struct Member {
+        uint points;
+    }
 
-print("POS Tags:")
-print(tagged)
+    mapping(address => Member) public members;
 
-grammar_np = r"NP: {<DT>?<JJ>*<NN>}"
+    event PointsEarned(
+        address indexed member,
+        uint points
+    );
 
-chunk_parser = nltk.RegexpParser(grammar_np)
-chunk_result = chunk_parser.parse(tagged)
+    event PointsRedeemed(
+        address indexed member,
+        uint points
+    );
 
-print("\nChunk Tree:")
-print(chunk_result)
+    function earnPoints(uint _points) public {
 
-# Opens a tree window
-chunk_result.draw()
+        members[msg.sender].points += _points;
 
+        emit PointsEarned(
+            msg.sender,
+            _points
+        );
+    }
+
+    function redeemPoints(uint _points) public {
+
+        require(
+            members[msg.sender].points >= _points,
+            "Not enough points"
+        );
+
+        members[msg.sender].points -= _points;
+
+        emit PointsRedeemed(
+            msg.sender,
+            _points
+        );
+    }
+
+    function checkBalance(address _member)
+        public
+        view
+        returns (uint)
+    {
+        return members[_member].points;
+    }
+}
+
+Execution steps:
+Create a Solidity file named FitnessReward.sol.
+Paste the above code.
+Open Solidity Compiler.
+Select compiler version 0.8.34 or another compatible 0.8.x version.
+Compile the contract.
+Open Deploy & Run Transactions.
+Select Remix VM.
+Click Deploy.
+
+perform this:
+1. Check Initial Balance
+checkBalance(ACCOUNT_ADDRESS)
+
+2. Earn Points
+earnPoints(500)
+
+3. Redeem Points
+redeemPoints(300)
+
+4. Check Balance Again
+checkBalance(ACCOUNT_ADDRESS)
