@@ -1,21 +1,102 @@
-# Implement stemming and lemmatization
 
-import nltk
-from nltk.stem import PorterStemmer, WordNetLemmatizer
-from nltk.tokenize import word_tokenize
+import java.util.*;
+import java.security.MessageDigest;
+import java.net.*;
 
-nltk.download('punkt')
-nltk.download('wordnet')
+class Block {
+    public String hash;
+    public String previousHash;
+    private String data;
+    private long timeStamp;
 
-ps = PorterStemmer()
-for w in ["programs","programer","programing","programmers"]:
-    print(w, ":", ps.stem(w))
+    public Block(String data, String previousHash) {
+        this.data = data;
+        this.previousHash = previousHash;
+        this.timeStamp = new Date().getTime();
+        this.hash = calculateHash();
+    }
 
-for w in word_tokenize("programmers program with programing languages"):
-    print(w, ":", ps.stem(w))
+    public String calculateHash() {
+        String input = previousHash +
+                Long.toString(timeStamp) + data;
 
-lemma = WordNetLemmatizer()
-for w in ["rocks","corpora","better","best","worst"]:
-    print(w, ":", lemma.lemmatize(w))
+        return applySha256(input);
+    }
 
-print("better:", lemma.lemmatize("better", pos="a"))
+    public static String applySha256(String input) {
+        try {
+            MessageDigest digest =
+                    MessageDigest.getInstance("SHA-256");
+
+            byte[] hashBytes =
+                    digest.digest(input.getBytes("UTF-8"));
+
+            StringBuffer hexString = new StringBuffer();
+
+            for (byte b : hashBytes) {
+                String hex = Integer.toHexString(0xff & b);
+
+                if (hex.length() == 1)
+                    hexString.append('0');
+
+                hexString.append(hex);
+            }
+
+            return hexString.toString();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+
+public class BlockchainNetwork {
+
+    public static ArrayList<Block> chain = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        chain.add(new Block("Genesis Block", "0"));
+
+        chain.add(new Block(
+                "Transaction: Alice -> Bob",
+                chain.get(chain.size() - 1).hash
+        ));
+
+        chain.add(new Block(
+                "Transaction: Charlie -> Alice",
+                chain.get(chain.size() - 1).hash
+        ));
+
+        for (Block block : chain) {
+            System.out.println("Hash: " + block.hash);
+            System.out.println(
+                    "Previous Hash: " + block.previousHash + "\n"
+            );
+        }
+
+        // Networking layer (simplified)
+        try (ServerSocket server = new ServerSocket(8080)) {
+
+            System.out.println("Node running on port 8080...");
+
+            while (true) {
+                Socket client = server.accept();
+
+                System.out.println(
+                        "Connected: " + client.getInetAddress()
+                );
+
+                client.close();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+
+execution command
+javac BlockchainNetwork.java
+java BlockchainNetwork
