@@ -1,80 +1,36 @@
-Use Blockchain to Track Fitness Club Rewards
 
+================================================
+PRACTICAL 5: SOCIAL ENGINEERING TOOLKIT (SET)
+================================================
 
- // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+AIM:
+Practical on use of Social Engineering Toolkit.
 
-contract FitnessRewards {
+STEPS:
 
-    struct Member {
-        uint points;
-    }
+1. Open Kali Linux.
+2. Click Kali menu.
+3. Navigate to Exploitation Tools.
+4. Open SEToolkit.
 
-    mapping(address => Member) public members;
+COMMAND:
 
-    event PointsEarned(
-        address indexed member,
-        uint points
-    );
+setoolkit
 
-    event PointsRedeemed(
-        address indexed member,
-        uint points
-    );
+5. Select option 1:
+   Social Engineering Attacks.
 
-    function earnPoints(uint _points) public {
+6. Select option 2:
+   Website Attack Vectors.
 
-        members[msg.sender].points += _points;
+7. Select option 3:
+   Credential Harvester Attack Method.
 
-        emit PointsEarned(
-            msg.sender,
-            _points
-        );
-    }
+8. Follow the lab prompts.
 
-    function redeemPoints(uint _points) public {
+9. Use only a local, authorized test environment.
+10. Do not collect real users' credentials.
 
-        require(
-            members[msg.sender].points >= _points,
-            "Not enough points"
-        );
-
-        members[msg.sender].points -= _points;
-
-        emit PointsRedeemed(
-            msg.sender,
-            _points
-        );
-    }
-
-    function checkBalance(address _member)
-        public
-        view
-        returns (uint)
-    {
-        return members[_member].points;
-    }
-}
-
-Execution steps:
-Create a Solidity file named FitnessReward.sol.
-Paste the above code.
-Open Solidity Compiler.
-Select compiler version 0.8.34 or another compatible 0.8.x version.
-Compile the contract.
-Open Deploy & Run Transactions.
-Select Remix VM.
-Click Deploy.
-
-perform this:
-1. Check Initial Balance
-checkBalance(ACCOUNT_ADDRESS)
-
-2. Earn Points
-earnPoints(500)
-
-3. Redeem Points
-redeemPoints(300)
-
-4. Check Balance Again
-checkBalance(ACCOUNT_ADDRESS)
+RESULT:
+Social Engineering Toolkit is opened and its
+website attack-vector workflow is explored.
