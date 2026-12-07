@@ -1,79 +1,56 @@
-PRACTICAL NO. 1
 
-Aim: Exploring and building a verification lab for penetration testing (Kali Linux)
+================================================
+PRACTICAL 1: KALI LINUX SETUP
+================================================
 
-PREREQUISITES
+AIM:
+Exploring and building a verification lab for
+penetration testing using Kali Linux.
 
-Before we begin, make sure you have the following:
+STEPS:
 
-1. A Powerful System or Virtual Machine Host:
-Penetration testing can be resource-intensive. We recommend at least 8 GB of RAM and sufficient CPU power if you're using virtual machines (VMs).
+1. Download and install VirtualBox or VMware.
+2. Download Kali Linux ISO from the official website.
+3. Open VirtualBox.
+4. Click New.
+5. Enter name: Kali Linux.
+6. Select Type: Linux.
+7. Select Version: Debian (64-bit).
+8. Allocate minimum 2 GB RAM (4 GB recommended).
+9. Create virtual hard disk of minimum 30 GB.
+10. Open Settings -> Storage.
+11. Select Empty -> Disk Icon -> Attach Kali ISO.
+12. Start VM and install Kali Linux.
+13. Restart VM after installation.
+14. Open Kali Terminal.
 
-2. Virtualization Software:
-VirtualBox or VMware is necessary to create and manage virtual machines in your lab.
+COMMANDS:
 
-3. Kali Linux ISO:
-Download the Kali Linux ISO image from the official website.
-
-4. Target Systems:
-Set up one or more virtual machines that will act as vulnerable targets for testing.
-
-STEP 1: INSTALL VIRTUALIZATION SOFTWARE
-
-The first step is to install virtualization software to host your Kali Linux and other target machines. We'll be using VirtualBox in this example, but VMware is also a good alternative.
-
-1. Download VirtualBox from the official website.
-2. Follow the installation prompts according to your operating system (Windows/Linux/Mac).
-3. Once installed, launch VirtualBox.
-
-STEP 2: SET UP KALI LINUX VIRTUAL MACHINE
-
-1. Download the Kali Linux ISO from Kali’s official site.
-2. Open VirtualBox and click "New" to create a new virtual machine.
-3. Name your machine (e.g., "Kali Linux"), set the type to Linux, and choose Debian (64-bit) as the version.
-4. Allocate at least 2 GB of RAM (4 GB recommended) for the VM.
-5. Create a virtual hard disk by choosing "Create a virtual hard disk now" and allocate at least 30 GB of space.
-6. Once created, go to Settings > Storage and load the Kali Linux ISO by selecting "Empty" under the Controller and clicking the small disk icon to browse and attach the ISO.
-7. Start the VM and follow the installation prompts to install Kali Linux on the virtual disk.
-
-After the installation, restart the virtual machine, and you'll have a working Kali Linux environment.
-
-STEP 3: INSTALL AND CONFIGURE KALI LINUX
-
-Once Kali Linux is installed, there are a few configuration steps to ensure it's ready for penetration testing.
-
-Update Kali Linux:
+# Update Kali Linux
 sudo apt update && sudo apt upgrade -y
 
-Install Additional Tools:
+# Install net-tools
 sudo apt-get install net-tools
+
+# Install OpenVAS
 sudo apt-get install openvas
 
-Enable SSH:
+# Enable SSH
 sudo systemctl enable ssh
+
+# Start SSH
 sudo systemctl start ssh
 
-STEP 4: NETWORKING CONFIGURATION FOR LAB ISOLATION
+# Scan target services
+nmap -sV <target_ip>
 
-To ensure your lab is isolated from your host network (for safety), configure your network adapters:
+NETWORK CONFIGURATION:
 
-• Host-only Adapter: This setting isolates your VMs from the internet while still allowing them to communicate with each other.
-• NAT Network: This allows the VMs to access the internet while remaining separate from your main network. This is useful when you need to download tools or updates during testing.
+1. Open VirtualBox Settings.
+2. Select Network.
+3. Choose Host-only Adapter for isolated lab
+   communication.
+4. Use NAT Network when internet access is required.
 
-To configure, go to Settings > Network for each VM, and select "Host-only Adapter" or NAT Network under Adapter 1.
-
-STEP 5: TESTING THE SETUP
-
-Once the setup is complete, test your lab by performing a basic scan from Kali Linux against the target machine:
-
-1. Open a Terminal in Kali Linux.
-2. Use Nmap to scan the target machine’s IP:
-
-nmap -sV [target_ip]
-
-If Nmap returns open ports and services, your lab setup is functional.
-
-END OF PRACTICAL 1
-
-Implementation note:
-Use the actual target VM IP in place of [target_ip]. Keep scanning inside your authorized lab. Host-only is the isolated option; NAT Network allows internet access.
+RESULT:
+Kali Linux is installed and ready for lab testing.
