@@ -1,109 +1,79 @@
+PRACTICAL NO. 1
 
-AIM:
-Install and understand Docker container, Node.js, Java,
-Hyperledger Fabric and Ethereum.
+Aim: Exploring and building a verification lab for penetration testing (Kali Linux)
 
-1. DOCKER INSTALLATION
+PREREQUISITES
 
-Download:
-https://www.docker.com/products/docker-desktop/
+Before we begin, make sure you have the following:
 
-Steps:
-1. Download Docker Desktop.
-2. Install Docker Desktop.
-3. Enable WSL 2 when prompted.
-4. Restart the system.
+1. A Powerful System or Virtual Machine Host:
+Penetration testing can be resource-intensive. We recommend at least 8 GB of RAM and sufficient CPU power if you're using virtual machines (VMs).
 
-Verify:
-docker --version
+2. Virtualization Software:
+VirtualBox or VMware is necessary to create and manage virtual machines in your lab.
 
-Test:
-docker run hello-world
+3. Kali Linux ISO:
+Download the Kali Linux ISO image from the official website.
 
+4. Target Systems:
+Set up one or more virtual machines that will act as vulnerable targets for testing.
 
-2. NODE.JS INSTALLATION
+STEP 1: INSTALL VIRTUALIZATION SOFTWARE
 
-Download:
-https://nodejs.org/
+The first step is to install virtualization software to host your Kali Linux and other target machines. We'll be using VirtualBox in this example, but VMware is also a good alternative.
 
-Steps:
-1. Download the LTS version.
-2. Install normally.
+1. Download VirtualBox from the official website.
+2. Follow the installation prompts according to your operating system (Windows/Linux/Mac).
+3. Once installed, launch VirtualBox.
 
-Verify:
-node -v
-npm -v
+STEP 2: SET UP KALI LINUX VIRTUAL MACHINE
 
+1. Download the Kali Linux ISO from Kali’s official site.
+2. Open VirtualBox and click "New" to create a new virtual machine.
+3. Name your machine (e.g., "Kali Linux"), set the type to Linux, and choose Debian (64-bit) as the version.
+4. Allocate at least 2 GB of RAM (4 GB recommended) for the VM.
+5. Create a virtual hard disk by choosing "Create a virtual hard disk now" and allocate at least 30 GB of space.
+6. Once created, go to Settings > Storage and load the Kali Linux ISO by selecting "Empty" under the Controller and clicking the small disk icon to browse and attach the ISO.
+7. Start the VM and follow the installation prompts to install Kali Linux on the virtual disk.
 
-3. JAVA INSTALLATION
+After the installation, restart the virtual machine, and you'll have a working Kali Linux environment.
 
-Download:
-https://www.oracle.com/java/technologies/downloads/
+STEP 3: INSTALL AND CONFIGURE KALI LINUX
 
-Steps:
-1. Download JDK 11 or 17.
-2. Install Java.
-3. Set JAVA_HOME automatically through the installer,
-   or configure it manually if required.
+Once Kali Linux is installed, there are a few configuration steps to ensure it's ready for penetration testing.
 
-Verify:
-java --version
+Update Kali Linux:
+sudo apt update && sudo apt upgrade -y
 
+Install Additional Tools:
+sudo apt-get install net-tools
+sudo apt-get install openvas
 
-4. HYPERLEDGER FABRIC INSTALLATION
+Enable SSH:
+sudo systemctl enable ssh
+sudo systemctl start ssh
 
-Prerequisites:
-Docker, Git, Curl, Node.js / Java.
+STEP 4: NETWORKING CONFIGURATION FOR LAB ISOLATION
 
-Commands:
+To ensure your lab is isolated from your host network (for safety), configure your network adapters:
 
-git clone https://github.com/hyperledger/fabric-samples.git
+• Host-only Adapter: This setting isolates your VMs from the internet while still allowing them to communicate with each other.
+• NAT Network: This allows the VMs to access the internet while remaining separate from your main network. This is useful when you need to download tools or updates during testing.
 
-cd fabric-samples
+To configure, go to Settings > Network for each VM, and select "Host-only Adapter" or NAT Network under Adapter 1.
 
-curl -sSL https://bit.ly/2ysbOFE | bash -s
+STEP 5: TESTING THE SETUP
 
-Start Fabric Network:
+Once the setup is complete, test your lab by performing a basic scan from Kali Linux against the target machine:
 
-cd test-network
+1. Open a Terminal in Kali Linux.
+2. Use Nmap to scan the target machine’s IP:
 
-./network.sh up createChannel -ca
+nmap -sV [target_ip]
 
-Verify running containers:
+If Nmap returns open ports and services, your lab setup is functional.
 
-docker ps
+END OF PRACTICAL 1
 
-
-5. ETHEREUM INSTALLATION
-
-Tools:
-1. Ganache – Local Ethereum blockchain.
-2. Hardhat – Ethereum development framework.
-3. MetaMask – Wallet.
-
-Install Hardhat:
-
-npm install --global hardhat
-
-Optional Ganache download:
-https://trufflesuite.com/ganache/
-
-
-6. CREATE ETHEREUM PROJECT
-
-mkdir eth-project
-
-cd eth-project
-
-Initialize Hardhat:
-
-npx hardhat --init
-
-Start local Ethereum node:
-
-npx hardhat node
-
-
-RESULT:
-Docker, Node.js, Java, Hyperledger Fabric and Ethereum
-development tools were installed and verified.
+Implementation note:
+Use the actual target VM IP in place of [target_ip]. Keep scanning inside your authorized lab. Host-only is the isolated option; NAT Network allows internet access.
