@@ -1,99 +1,87 @@
-Deploy an Asset Transfer Application Using Blockchain
+
+================================================
+PRACTICAL 4: VULNERABILITY SCANNING AND ASSESSMENT
+================================================
+
+AIM:
+Practical on vulnerability scanning and assessment.
+
+PART A: NMAP
+
+STEPS:
+
+1. Open Kali Linux.
+2. Open Terminal.
+3. Check Nmap vulnerability scripts.
+4. Execute Nmap scan against authorized lab target.
+5. Observe open ports and vulnerability information.
+
+COMMANDS:
+
+# List Nmap scripts
+ls -al /usr/share/nmap/scripts/ | grep -e 'vulners'
+
+# Vulnerability scanning
+sudo nmap -sV -p21-8080 --script vulners <target_ip>
 
 
- // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+PART B: NIKTO
 
-contract AssetTransfer {
+STEPS:
 
-    struct Asset {
-        uint id;
-        string name;
-        address owner;
-    }
+1. Open Kali menu.
+2. Navigate to Vulnerability Analysis.
+3. Open Nikto.
+4. Open terminal if using command-line mode.
+5. Enter target host.
+6. Start scan.
+7. Observe reported findings.
 
-    mapping(uint => Asset) public assets;
-    uint public assetCount;
+COMMANDS:
 
-    event AssetCreated(
-        uint id,
-        string name,
-        address owner
-    );
+# 1. Scan hostname
+nikto -h scanner.nmap.org
 
-    event AssetTransferred(
-        uint id,
-        address from,
-        address to
-    );
+# 2. Scan HTTPS website
+nikto -h https://nmap.org -ssl
 
-    function createAsset(string memory _name) public {
+# 3. Scan IP address
+nikto -h 172.16.6.117
 
-        assetCount++;
 
-        assets[assetCount] = Asset(
-            assetCount,
-            _name,
-            msg.sender
-        );
+PART C: CREATE DOMAIN FILE
 
-        emit AssetCreated(
-            assetCount,
-            _name,
-            msg.sender
-        );
-    }
+STEPS:
 
-    function transferAsset(uint _id, address _to) public {
+1. Open Kali Terminal.
+2. Create a file named domain.txt.
+3. Enter domain names.
+4. Save file using CTRL + D.
 
-        Asset storage asset = assets[_id];
+COMMANDS:
 
-        require(
-            _id > 0 && _id <= assetCount,
-            "Asset does not exist"
-        );
+cat > domain.txt
 
-        require(
-            asset.owner == msg.sender,
-            "Only owner can transfer"
-        );
+# Enter the following lines:
+scanme.nmap.org
+nmap.org
 
-        require(
-            _to != address(0),
-            "Invalid recipient"
-        );
+# Press CTRL + D
 
-        address previousOwner = asset.owner;
 
-        asset.owner = _to;
+PART D: SCAN MULTIPLE DOMAINS
 
-        emit AssetTransferred(
-            _id,
-            previousOwner,
-            _to
-        );
-    }
-}
+COMMANDS:
 
-Execution steps:
-Create a Solidity file named AssetTransfer.sol.
-Paste the above code.
-Open Solidity Compiler.
-Select compiler version 0.8.34 or another compatible 0.8.x version.
-Click Compile AssetTransfer.sol.
-Open Deploy & Run Transactions.
-Select Environment: Remix VM.
-Click Deploy.
+nikto -h domain.txt
 
-Perform practical operations:
-Create Asset:
-createAsset("Gold")
 
-Create another Asset:
-createAsset("Silver")
+PART E: SAVE SCAN REPORT
 
-Transfer Asset:
-transferAsset(1, "RECIPIENT_ACCOUNT_ADDRESS")
+COMMANDS:
 
-View Asset:
-assets(1)
+nikto -h nmap.org -o scan.txt
+
+RESULT:
+Nikto displays web server security findings and
+saves scan output in scan.txt.
