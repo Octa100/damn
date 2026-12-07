@@ -1,1 +1,78 @@
-damn
+
+================================================
+PRACTICAL 8: SQL INJECTION
+================================================
+
+AIM:
+Practical on injecting code in data-driven applications:
+SQL Injection.
+
+PART A: USING DVWA
+
+STEPS:
+
+1. Open Kali Linux.
+2. Open Terminal.
+3. Clone DVWA from GitHub.
+4. Move the DVWA folder to /var/www/html/.
+5. Configure DVWA files.
+6. Start Apache.
+7. Configure PHP settings.
+8. Set up DVWA database.
+9. Configure database connection.
+10. Open Firefox.
+11. Visit the local DVWA installation.
+12. Complete the setup using DVWA setup page.
+13. Login to DVWA.
+14. Open SQL Injection module.
+15. Perform testing using the local lab.
+
+SUPPLEMENTARY SETUP COMMANDS:
+
+# Install required packages
+sudo apt update
+
+sudo apt install apache2 mariadb-server php php-mysqli php-gd libapache2-mod-php git -y
+
+# Clone DVWA
+git clone https://github.com/digininja/DVWA.git
+
+# Move DVWA into Apache directory
+sudo cp -r DVWA /var/www/html/dvwa
+
+# Start Apache
+sudo systemctl start apache2
+
+# Start MariaDB
+sudo systemctl start mariadb
+
+# Open local DVWA
+http://localhost/dvwa
+
+Note:
+Database credentials and PHP configuration must
+be configured according to the local installation.
+
+
+PART B: USING TESTFIRE.NET
+
+STEPS:
+
+1. Open Google Chrome.
+2. Search for testfire.net.
+3. Open the authorized test website.
+4. Click Online Banking Login.
+5. Enter a test username and password.
+6. Observe the login response.
+7. Study the SQL injection example in the lab.
+
+PAYLOAD FROM JOURNAL:
+
+' OR 1=1 --
+
+Use this payload only in a deliberately vulnerable
+local lab or authorized training environment.
+
+RESULT:
+Understand how SQL injection can affect database-driven
+login applications.
