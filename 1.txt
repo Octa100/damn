@@ -1,1 +1,19 @@
-.
+TABLEAU FIELDS / AGGREGATIONS
+
+Profit = SUM(Profit)
+
+Category = Category
+
+Department = Department
+
+Item = Item
+
+Longitude = Longitude
+
+Latitude = Latitude
+
+State = State
+
+Order Date = Order Date
+
+Trend Line Model = Linear
