@@ -1,30 +1,15 @@
-Practical on use of Social Engineering Toolkit.
+TABLEAU CALCULATED FIELDS
 
-STEPS:
+Building = SPLIT([Rental Property], "-", 2)
 
-1. Open Kali Linux.
-2. Click Kali menu.
-3. Navigate to Exploitation Tools.
-4. Open SEToolkit.
+Room = SPLIT([Rental Property], "-", 1)
 
-COMMAND:
+RENTNUM = INT(SPLIT SPLIT([Rent], $, 2))
 
-setoolkit
+Revenue = [rentnum] * [Discount] / 6
 
-5. Select option 1:
-   Social Engineering Attacks.
+Discount = SUM([Discount]/SUM[rentnum])
 
-6. Select option 2:
-   Website Attack Vectors.
+DaysRental = DATEDIFF('day', [Start Date], [End Date])
 
-7. Select option 3:
-   Credential Harvester Attack Method.
-
-8. Follow the lab prompts.
-
-9. Use only a local, authorized test environment.
-10. Do not collect real users' credentials.
-
-RESULT:
-Social Engineering Toolkit is opened and its
-website attack-vector workflow is explored.
+getsfreeNight = [FreeNight] >= [Start Date] AND [FreeNight] <= [End Date]
