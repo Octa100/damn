@@ -1,9 +1,3 @@
-
-================================================
-PRACTICAL 7: METASPLOIT FRAMEWORK
-================================================
-
-AIM:
 Practical on using Metasploit Framework.
 
 PART A: OPEN METASPLOIT
@@ -74,5 +68,3 @@ use 1
 
 show options
 
-RESULT:
-Metasploit displays scanner and module information.
