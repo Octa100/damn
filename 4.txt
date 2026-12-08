@@ -1,78 +1,17 @@
-Practical on vulnerability scanning and assessment.
+PRACTICAL 4 – RESHAPING AND PIVOTING DATA FRAME
 
-PART A: NMAP
+import pandas as pd
 
-STEPS:
+import numpy as np
 
-1. Open Kali Linux.
-2. Open Terminal.
-3. Check Nmap vulnerability scripts.
-4. Execute Nmap scan against authorized lab target.
-5. Observe open ports and vulnerability information.
+data = pd.DataFrame(np.arange(6).reshape((2, 3)), index=pd.Index(["India", "USA"], name="Country"), columns=pd.Index(["one", "two", "three"], name="number"))
 
-COMMANDS:
+print(data)
 
-# List Nmap scripts
-ls -al /usr/share/nmap/scripts/ | grep -e 'vulners'
+result = data.stack()
 
-# Vulnerability scanning
-sudo nmap -sV -p21-8080 --script vulners <target_ip>
+print(result)
 
+print(result.unstack(0))
 
-PART B: NIKTO
-
-STEPS:
-
-1. Open Kali menu.
-2. Navigate to Vulnerability Analysis.
-3. Open Nikto.
-4. Open terminal if using command-line mode.
-5. Enter target host.
-6. Start scan.
-7. Observe reported findings.
-
-COMMANDS:
-
-# 1. Scan hostname
-nikto -h scanner.nmap.org
-
-# 2. Scan HTTPS website
-nikto -h https://nmap.org -ssl
-
-# 3. Scan IP address
-nikto -h 172.16.6.117
-
-
-PART C: CREATE DOMAIN FILE
-
-STEPS:
-
-1. Open Kali Terminal.
-2. Create a file named domain.txt.
-3. Enter domain names.
-4. Save file using CTRL + D.
-
-COMMANDS:
-
-cat > domain.txt
-
-# Enter the following lines:
-scanme.nmap.org
-nmap.org
-
-# Press CTRL + D
-
-
-PART D: SCAN MULTIPLE DOMAINS
-
-COMMANDS:
-
-nikto -h domain.txt
-
-
-PART E: SAVE SCAN REPORT
-
-COMMANDS:
-
-nikto -h nmap.org -o scan.txt
-
+print(result.unstack("Country"))
