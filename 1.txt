@@ -1,4 +1,4 @@
-TABLEAU FIELDS / AGGREGATIONS
+9. TABLEAU FIELDS / AGGREGATIONS
 
 Profit = SUM(Profit)
 Category = Category
