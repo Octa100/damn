@@ -1,5 +1,4 @@
-Use of Open Source Intelligence and passive
-reconnaissance.
+Use of Open Source Intelligence and passive reconnaissance.
 
 PART A: WINDOWS COMMAND PROMPT
 
