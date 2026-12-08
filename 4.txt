@@ -1,9 +1,3 @@
-
-================================================
-PRACTICAL 4: VULNERABILITY SCANNING AND ASSESSMENT
-================================================
-
-AIM:
 Practical on vulnerability scanning and assessment.
 
 PART A: NMAP
@@ -81,7 +75,3 @@ PART E: SAVE SCAN REPORT
 COMMANDS:
 
 nikto -h nmap.org -o scan.txt
-
-RESULT:
-Nikto displays web server security findings and
-saves scan output in scan.txt.
