@@ -1,7 +1,6 @@
 TABLEAU FIELDS / AGGREGATIONS
 
 Profit = SUM(Profit)
-
 Category = Category
 
 Department = Department
