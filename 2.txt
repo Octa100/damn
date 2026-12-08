@@ -1,96 +1,25 @@
-Use of Open Source Intelligence and passive reconnaissance.
+PRACTICAL 2 – POWER BI DAX
 
-PART A: WINDOWS COMMAND PROMPT
+firstdate = MIN(Orders[Order Date].[Date])
 
-STEPS:
+LastDate = MAX(Orders[Order Date].[Date])
 
-1. Open Windows.
-2. Press Windows + R.
-3. Type cmd.
-4. Press Enter.
-5. Execute the following commands.
+datediff = DATEDIFF([firstdate], [LastDate], DAY)
 
-COMMANDS:
+dif = [Total sale] - [datediff]
 
-# 1. Basic Ping
-ping www.certifiedhacker.com
+Total sale = SUM(Orders[Sales])
 
-# 2. Ping with Don't Fragment and packet size
-ping www.certifiedhacker.com -f -l 1500
+Sales YTD = TOTALYTD([Total Sales], DateTable[Date])
 
-# 3. Change packet size
-ping www.certifiedhacker.com -f -l 1300
+Sales QTD = TOTALQTD([Total Sales], DateTable[Date])
 
-# 4. Test packet size
-ping www.certifiedhacker.com -f -l 1473
+Sales Previous Month = CALCULATE([Total Sales], PREVIOUSMONTH(DateTable[Date]))
 
-# 5. Test packet size
-ping www.certifiedhacker.com -f -l 1472
+Sales Previous Year = CALCULATE([Total Sales], PREVIOUSYEAR(DateTable[Date]))
 
-# 6. Set TTL
-ping www.certifiedhacker.com -i 3
+Sales Previous Quarter = CALCULATE([Total Sales], PREVIOUSQUARTER(DateTable[Date]))
 
-# 7. Set TTL and send one packet
-ping www.certifiedhacker.com -i 2 -n 1
-ping www.certifiedhacker.com -i 3 -n 1
-ping www.certifiedhacker.com -i 4 -n 1
-ping www.certifiedhacker.com -i 15 -n 1
-ping www.certifiedhacker.com -i 20 -n 1
-ping www.certifiedhacker.com -i 24 -n 1
+Sales Between Dates = CALCULATE([Total Sales], DATESBETWEEN(DateTable[Date], DATE(2020,1,1), DATE(2020,12,31)))
 
-# 8. Trace route
-tracert www.certifiedhacker.com
-
-# 9. DNS Lookup
-nslookup
-
-# Inside nslookup:
-set type=a
-www.certifiedhacker.com
-
-# CNAME lookup
-set type=cname
-certifiedhacker.com
-
-
-PART B: HPING3
-
-STEPS:
-
-1. Open Kali Linux.
-2. Open Terminal.
-3. Execute hping3 commands.
-4. Use your authorized lab target IP.
-
-COMMANDS:
-
-# 1. Send 3 packets
-hping3 -c 3 192.168.21.129
-
-# 2. Scan ports 1 to 3000 using SYN
-hping3 --scan 1-3000 -S 192.168.21.129
-
-# 3. UDP packet test
-hping3 192.168.21.129 --udp --rand-source --data 500
-
-# 4. SYN packet test on port 80
-hping3 -S 192.168.21.129 -p 80 -c 5
-
-# 5. Flood test - isolated lab only
-hping3 192.168.21.129 --flood
-
-Press CTRL + C to stop the test.
-
-
-PART C: WIRESHARK
-
-STEPS:
-
-1. Open Kali menu.
-2. Search Wireshark.
-3. Open Wireshark.
-4. Select network interface eth0.
-5. Click Start Capture.
-6. Execute authorized hping3 test.
-7. Observe captured packets.
-8. Stop capture.
+Sales Last 90 Days = CALCULATE([Total Sales], DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -90, DAY))
