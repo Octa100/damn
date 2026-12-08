@@ -1,15 +1,21 @@
 TABLEAU CALCULATED FIELDS
 
 Building = SPLIT([Rental Property], "-", 2)
-
 Room = SPLIT([Rental Property], "-", 1)
-
 RENTNUM = INT(SPLIT SPLIT([Rent], $, 2))
-
 Revenue = [rentnum] * [Discount] / 6
-
 Discount = SUM([Discount]/SUM[rentnum])
-
 DaysRental = DATEDIFF('day', [Start Date], [End Date])
 
+getsfreeNight = [FreeNight] >= [Start Date] AND [FreeNight] <= [End Date]
+=======
+
+# PRACTICAL 5 – TABLEAU CALCULATED FIELDS
+
+Building = SPLIT([Rental Property], "-", 2)
+Room = SPLIT([Rental Property], "-", 1)
+RENTNUM = INT(SPLIT([Rent], "$", 2))
+Revenue = [rentnum] * [Discount] / 6
+Discount = SUM([Discount]) / SUM([rentnum])
+DaysRental = DATEDIFF('day', [Start Date], [End Date])
 getsfreeNight = [FreeNight] >= [Start Date] AND [FreeNight] <= [End Date]
