@@ -1,9 +1,3 @@
-
-================================================
-PRACTICAL 2: OSINT AND PASSIVE RECONNAISSANCE
-================================================
-
-AIM:
 Use of Open Source Intelligence and passive
 reconnaissance.
 
@@ -101,6 +95,3 @@ STEPS:
 6. Execute authorized hping3 test.
 7. Observe captured packets.
 8. Stop capture.
-
-RESULT:
-Packets and network traffic are observed.
